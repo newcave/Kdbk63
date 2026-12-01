@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  .viz-root {
+    --page: #ebe6df;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --rule: #e6e2dc;
+    --track: #efece8;
+    --series-hojin: #f47230;   /* categorical slot 2 */
+    --series-sunghoon: #257de0;/* categorical slot 1 */
+    --tint-hojin: #fde6da;
+    --tint-sunghoon: #dde9f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; background: #ebe6df; font-family: "Noto Sans CJK KR", sans-serif; color: var(--text-primary); }
+  .viz-root { padding: 64px 56px 56px; }
+  .eyebrow { font-size: 26px; color: var(--text-secondary); letter-spacing: 1px; font-weight: 500; }
+  h1 { font-size: 64px; font-weight: 900; line-height: 1.15; margin-top: 12px; letter-spacing: -1px; }
+  .sub { font-size: 28px; color: var(--text-secondary); margin-top: 14px; }
+  .card { background: var(--surface-1); border-radius: 28px; padding: 40px 40px 36px; margin-top: 36px; }
+  .card-top { display: flex; gap: 32px; align-items: center; }
+  .avatar { width: 200px; height: 200px; flex: none; }
+  .who { flex: 1; min-width: 0; }
+  .name { font-size: 46px; font-weight: 900; display: flex; align-items: center; gap: 14px; }
+  .chip { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  .role { font-size: 26px; color: var(--text-secondary); margin-top: 6px; }
+  .big { font-size: 84px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-top: 16px; }
+  .big small { font-size: 40px; font-weight: 700; letter-spacing: 0; }
+  .band { margin-top: 30px; }
+  .band svg { display: block; }
+  .note { font-size: 27px; margin-top: 18px; color: var(--text-primary); background: var(--track); border-radius: 14px; padding: 14px 20px; }
+  .note b { font-weight: 900; }
+  .factors { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
+  .factors h3 { font-size: 24px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .factors ul { list-style: none; }
+  .factors li { font-size: 26px; line-height: 1.4; padding: 8px 0; border-top: 1px solid var(--rule); }
+  .sign { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 24px; color: #fff; background: #191919; }
+  .sign.minus { background: #9a9a9a; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  .tile { background: var(--surface-1); border-radius: 28px; padding: 32px 36px; }
+  .tile .lbl { font-size: 28px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 12px; }
+  .tile .num { font-size: 76px; font-weight: 900; letter-spacing: -2px; margin-top: 10px; line-height: 1; }
+  .tile .num small { font-size: 36px; font-weight: 700; letter-spacing: 0; }
+  .tile .cap { font-size: 23px; color: var(--text-secondary); margin-top: 12px; line-height: 1.4; }
+  .verdict { background: #191919; color: #fff; border-radius: 28px; padding: 34px 40px; margin-top: 36px; }
+  .verdict .k { font-size: 26px; color: #bdbdbd; font-weight: 700; }
+  .verdict .v { font-size: 38px; font-weight: 900; margin-top: 8px; line-height: 1.35; }
+  .verdict .v span { color: #ffd08a; }
+  .foot { font-size: 22px; color: var(--text-secondary); margin-top: 26px; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="eyebrow">KDBK63 · 단톡 2년치 대화 기반 AI 분석</div>
+  <h1>12/22(화) 송년회<br>참석확률</h1>
+  <div class="sub">신논현 · 저녁 7시 · 확정 8명 + 미정 2명</div>
+
+  <!-- 최호진 -->
+  <div class="card">
+    <div class="card-top">
+      <svg class="avatar" viewBox="0 0 200 200" aria-label="최호진 캐릭터: 가운 입은 의사, 볼이 빨갛고 잔을 든 모습">
+        <circle cx="100" cy="100" r="100" fill="var(--tint-hojin)"/>
+        <clipPath id="c1"><circle cx="100" cy="100" r="100"/></clipPath>
+        <g clip-path="url(#c1)">
+          <!-- white coat -->
+          <path d="M28 200 C30 158 56 140 100 138 C144 140 170 158 172 200 Z" fill="#ffffff" stroke="#d9d4ce" stroke-width="2"/>
+          <!-- shirt + tie -->
+          <path d="M84 139 L100 172 L116 139 Z" fill="#f6b48f"/>
+          <path d="M96 146 L104 146 L106 176 L100 184 L94 176 Z" fill="#f47230"/>
+          <!-- lapels -->
+          <path d="M84 139 L100 180 L74 160 Z" fill="#f4f1ed" stroke="#d9d4ce" stroke-width="2"/>
+          <path d="M116 139 L100 180 L126 160 Z" fill="#f4f1ed" stroke="#d9d4ce" stroke-width="2"/>
+          <!-- stethoscope -->
+          <path d="M78 142 C70 170 84 186 100 186" fill="none" stroke="#5b5b5b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="102" cy="186" r="6" fill="#8a8a8a"/>
+          <!-- neck & head -->
+          <rect x="90" y="118" width="20" height="24" rx="8" fill="#f0c4a0"/>
+          <circle cx="100" cy="92" r="40" fill="#f6cfad"/>
+          <!-- hair -->
+          <path d="M60 92 C58 58 82 46 102 48 C126 48 144 62 140 92 C134 76 122 68 100 70 C82 70 70 76 60 92 Z" fill="#2b2b2b"/>
+          <!-- glasses -->
+          <rect x="74" y="86" width="22" height="16" rx="6" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="104" y="86" width="22" height="16" rx="6" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+          <line x1="96" y1="93" x2="104" y2="93" stroke="#2b2b2b" stroke-width="3"/>
+          <!-- happy closed eyes -->
+          <path d="M79 95 Q85 90 91 95" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M109 95 Q115 90 121 95" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+          <!-- rosy cheeks (낮술) -->
+          <ellipse cx="76" cy="110" rx="9" ry="6" fill="#f47230" opacity="0.45"/>
+          <ellipse cx="124" cy="110" rx="9" ry="6" fill="#f47230" opacity="0.45"/>
+          <path d="M90 116 Q100 124 110 116" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+          <!-- glass -->
+          <g transform="translate(140 132) rotate(-12)">
+            <rect x="0" y="0" width="30" height="40" rx="5" fill="#ffd27a" stroke="#b08a3a" stroke-width="2.5"/>
+            <path d="M-2 2 C4 -8 26 -8 32 2 Z" fill="#ffffff" stroke="#d9d4ce" stroke-width="2"/>
+            <path d="M30 10 C42 10 42 30 30 30" fill="none" stroke="#b08a3a" stroke-width="4"/>
+          </g>
+        </g>
+      </svg>
+      <div class="who">
+        <div class="name"><span class="chip" style="background:var(--series-hojin)"></span>최호진</div>
+        <div class="role">의사 · 같은 날 압구정 낮술 모임 주선자</div>
+        <div class="big">40~55<small>%</small></div>
+      </div>
+    </div>
+    <div class="band">
+      <svg width="920" height="78" viewBox="0 0 920 78" role="img" aria-label="최호진 참석확률 40에서 55퍼센트, 중앙값 47.5퍼센트">
+        <rect x="0" y="14" width="920" height="24" rx="12" fill="var(--track)"/>
+        <rect x="368" y="14" width="138" height="24" rx="4" fill="var(--series-hojin)"/>
+        <line x1="437" y1="6" x2="437" y2="46" stroke="#191919" stroke-width="3"/>
+        <g font-size="22" fill="#666666" font-family="Noto Sans CJK KR">
+          <text x="0" y="72">0%</text><text x="460" y="72" text-anchor="middle">50%</text><text x="920" y="72" text-anchor="end">100%</text>
+        </g>
+      </svg>
+    </div>
+    <div class="note">7시 정시 참석은 <b>10% 미만</b> → <b>9시 이후 잠깐 합류</b>가 유력, 컨디션은 미지수</div>
+    <div class="factors">
+      <div>
+        <h3><span class="sign">+</span>올 이유</h3>
+        <ul>
+          <li>압구정→신논현 택시 15분 안팎</li>
+          <li>"22일은 높은 분 없음" → 빠지기 쉬움</li>
+          <li>늦어도 오는 편 (24.4월 지각 참석)</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="sign minus">−</span>못 올 이유</h3>
+        <ul>
+          <li>본인이 주선한 모임, 취소 불가</li>
+          <li>본인 입으로 "참석 어렵다, 여지만"</li>
+          <li>낮부터 마셔서 만취 리스크</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 김성훈 -->
+  <div class="card">
+    <div class="card-top">
+      <svg class="avatar" viewBox="0 0 200 200" aria-label="김성훈 캐릭터: 사원증을 맨 정장 차림, 노트북과 물방울 배지">
+        <circle cx="100" cy="100" r="100" fill="var(--tint-sunghoon)"/>
+        <clipPath id="c2"><circle cx="100" cy="100" r="100"/></clipPath>
+        <g clip-path="url(#c2)">
+          <!-- blazer -->
+          <path d="M26 200 C28 158 56 140 100 138 C144 140 172 158 174 200 Z" fill="#2f3b52"/>
+          <path d="M84 139 L100 170 L116 139 Z" fill="#ffffff"/>
+          <path d="M84 139 L100 176 L76 158 Z" fill="#26304a"/>
+          <path d="M116 139 L100 176 L124 158 Z" fill="#26304a"/>
+          <!-- lanyard + ID badge -->
+          <path d="M88 140 L100 176 L112 140" fill="none" stroke="#257de0" stroke-width="4"/>
+          <rect x="88" y="174" width="24" height="30" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+          <path d="M100 181 C96 187 95 190 95 192 A5 5 0 0 0 105 192 C105 190 104 187 100 181 Z" fill="#257de0"/>
+          <!-- neck & head -->
+          <rect x="90" y="118" width="20" height="24" rx="8" fill="#f0c4a0"/>
+          <circle cx="100" cy="92" r="40" fill="#f6cfad"/>
+          <!-- hair -->
+          <path d="M60 90 C56 56 84 44 104 46 C130 48 146 66 140 90 C136 80 128 72 112 70 C104 76 86 78 72 76 C66 80 62 84 60 90 Z" fill="#3a2f2a"/>
+          <!-- eyes -->
+          <circle cx="85" cy="96" r="4.5" fill="#2b2b2b"/>
+          <circle cx="115" cy="96" r="4.5" fill="#2b2b2b"/>
+          <!-- slightly tired brows -->
+          <path d="M77 86 L92 84" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M108 84 L123 86" stroke="#3a2f2a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M91 115 Q100 121 109 115" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+          <!-- laptop -->
+          <g transform="translate(18 150)">
+            <rect x="0" y="0" width="58" height="38" rx="4" fill="#cfd8e6" stroke="#8796ad" stroke-width="2.5"/>
+            <text x="29" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#257de0" font-family="Noto Sans CJK KR">AI</text>
+            <rect x="-6" y="38" width="70" height="7" rx="3" fill="#8796ad"/>
+          </g>
+          <!-- phone ping -->
+          <g transform="translate(140 46)">
+            <circle cx="16" cy="16" r="16" fill="#ec4647"/>
+            <text x="16" y="23" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff" font-family="Noto Sans CJK KR">!</text>
+          </g>
+        </g>
+      </svg>
+      <div class="who">
+        <div class="name"><span class="chip" style="background:var(--series-sunghoon)"></span>김성훈</div>
+        <div class="role">K-water 보직자 · 대전에서 상경</div>
+        <div class="big">35~50<small>%</small></div>
+      </div>
+    </div>
+    <div class="band">
+      <svg width="920" height="78" viewBox="0 0 920 78" role="img" aria-label="김성훈 참석확률 35에서 50퍼센트, 중앙값 42.5퍼센트">
+        <rect x="0" y="14" width="920" height="24" rx="12" fill="var(--track)"/>
+        <rect x="322" y="14" width="138" height="24" rx="4" fill="var(--series-sunghoon)"/>
+        <line x1="391" y1="6" x2="391" y2="46" stroke="#191919" stroke-width="3"/>
+        <g font-size="22" fill="#666666" font-family="Noto Sans CJK KR">
+          <text x="0" y="72">0%</text><text x="460" y="72" text-anchor="middle">50%</text><text x="920" y="72" text-anchor="end">100%</text>
+        </g>
+      </svg>
+    </div>
+    <div class="note">변수 하나: <b>22일 휴가 쓰면 80%+</b>, 윗선 호출 오면 급락</div>
+    <div class="factors">
+      <div>
+        <h3><span class="sign">+</span>올 이유</h3>
+        <ul>
+          <li>22일 일정 아직 비어 있음</li>
+          <li>휴가 넉넉, "휴가 내고 갈 수도"</li>
+          <li>"윗선 호출만 아니면 꼭 갈게"</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="sign minus">−</span>못 올 이유</h3>
+        <ul>
+          <li>대전에서 올라와야 함</li>
+          <li>연말 보직자, 호출 리스크 큼</li>
+          <li>지난 저녁 모임 대부분 불참</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- joint -->
+  <div class="tiles">
+    <div class="tile">
+      <div class="lbl"><span class="chip" style="background:var(--series-hojin)"></span><span class="chip" style="background:var(--series-sunghoon);margin-left:-18px;border:2px solid #fff"></span>둘 다 참석</div>
+      <div class="num">20~30<small>%</small></div>
+      <div class="cap">"호진 오면 꼭 갈게"<br>→ 같이 움직일 확률 높음</div>
+    </div>
+    <div class="tile">
+      <div class="lbl">둘 중 1명 이상</div>
+      <div class="num">60~70<small>%</small></div>
+      <div class="cap">한 명은 얼굴 볼 가능성이<br>더 높은 쪽</div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="k">결론</div>
+    <div class="v">경업이 "반반" 판정이 거의 정확<br>→ 예약은 <span>8명 + 여유 2자리</span></div>
+  </div>
+
+  <div class="foot">※ 대화 정황과 과거 참석 패턴으로 낸 추정치예요. 막대는 확률 범위, 검은 선은 중앙값.<br>분석: Claude · 2026.12.1</div>
+</div>
+</body>
+</html>
